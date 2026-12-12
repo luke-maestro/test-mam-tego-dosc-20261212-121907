@@ -172,15 +172,15 @@ Starter z dwiema nazwami sprawdzeń, linie w `CLAUDE.md`, test startera na insta
 
 #### Automated
 
-- [x] 1.1 Cases „webhook opis” pass and run
-- [x] 1.2 Cases „webhook przyjmuje” pass and run
-- [x] 1.3 Cases „webhook flaga” pass and run
-- [x] 1.4 Existing page cases still pass
+- [x] 1.1 Cases „webhook opis” pass and run — 737f281
+- [x] 1.2 Cases „webhook przyjmuje” pass and run — 737f281
+- [x] 1.3 Cases „webhook flaga” pass and run — 737f281
+- [x] 1.4 Existing page cases still pass — 737f281
 
 ### Phase 2: Starter sprawdzenia na żywo i zamknięcie zmiany
 
 #### Automated
 
-- [ ] 2.1 Starter passes for both names on the local instance
-- [ ] 2.2 Full suite passes
-- [ ] 2.3 Changed files outside `context/` are in the plan
+- [x] 2.1 Starter passes for both names on the local instance
+- [x] 2.2 Full suite passes
+- [x] 2.3 Changed files outside `context/` are in the plan
