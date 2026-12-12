@@ -18,10 +18,10 @@ Factory sprawdza te kroki sama przed scaleniem kawałka; każdy krok ma odpowied
    Na żywo: ścieżka strona; test bez przeglądarki sprawdza listę w odpowiedzi strony; stan końcowy: „strona odpowiada 200 z listą treningów”; sprzątanie: „nic nie tworzy”.
 2. Otwórz stronę `/`. Czy pod listą widać sumę minut wszystkich treningów?
    Na żywo: ścieżka suma; test bez przeglądarki sprawdza sumę w odpowiedzi strony; stan końcowy: „strona pokazuje sumę minut”; sprzątanie: „nic nie tworzy”.
-3. Pod adresem produkcji otwórz punkt `/webhook` (przez jednorazowy link flagi części). Czy odpowiada opisem punktu, a bez flagi go nie ma?
-   Na żywo: ścieżka webhook-opis; stan końcowy: „GET /webhook z flagą odpowiada 200 z opisem punktu, a bez flagi 404”; sprzątanie: „nic nie tworzy”.
+3. Pod adresem produkcji otwórz punkt `/webhook`. Czy odpowiada opisem punktu?
+   Na żywo: ścieżka webhook-opis; stan końcowy: „GET /webhook odpowiada 200 z opisem punktu”; sprzątanie: „nic nie tworzy”.
 4. Wyślij na `/webhook` trening z aplikacji zegarka. Czy punkt go przyjmuje i potwierdza, a lista na `/` zostaje bez zmian?
-   Na żywo: ścieżka webhook-przyjecie; stan końcowy: „POST /webhook z flagą odpowiada 200 z potwierdzeniem, a lista treningów na / nie zmienia się”; sprzątanie: „nic nie tworzy”.
+   Na żywo: ścieżka webhook-przyjecie; stan końcowy: „POST /webhook odpowiada 200 z potwierdzeniem, a lista treningów na / nie zmienia się”; sprzątanie: „nic nie tworzy”.
 
 ## Wymagania
 
