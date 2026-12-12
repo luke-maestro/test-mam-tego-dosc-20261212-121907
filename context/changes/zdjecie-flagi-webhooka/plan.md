@@ -141,8 +141,8 @@ Starter przestaje zakładać flagę, wstęp `CLAUDE.md` przestaje o niej mówić
 
 #### Automated
 
-- [ ] 1.1 Przypadki webhooka przechodzą (`webhook opis`, `webhook przyjmuje`, `webhook bez flagi`)
-- [ ] 1.2 Strona i zdrowie bez zmian (`test/strona.test.js`)
+- [x] 1.1 Przypadki webhooka przechodzą (`webhook opis`, `webhook przyjmuje`, `webhook bez flagi`)
+- [x] 1.2 Strona i zdrowie bez zmian (`test/strona.test.js`)
 
 ### Phase 2: Starter na żywo, wstęp CLAUDE.md i pełny zestaw
 

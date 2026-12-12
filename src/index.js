@@ -16,16 +16,6 @@ function nieMaStrony() {
   return new Response("nie ma takiej strony", { status: 404 });
 }
 
-// --- flaga części webhook-treningow: ten blok usuwa mała zmiana zdejmująca flagę ---
-const CIASTECZKO_FLAGI = "webhook-flaga=tak";
-
-function maFlage(request, env) {
-  const ciasteczka = (request.headers.get("cookie") || "").split(";").map((c) => c.trim());
-  if (ciasteczka.includes(CIASTECZKO_FLAGI)) return true;
-  const sekret = env.OBEJSCIE;
-  return typeof sekret === "string" && sekret !== "" && request.headers.get("x-obejscie") === sekret;
-}
-
 const OPIS_WEBHOOKA =
   "/webhook: punkt dla aplikacji zegarka. POST z JSON {data, rodzaj, minuty} odpowiada 200 " +
   "z potwierdzeniem treningu. Trening nie jest zapisywany.";
@@ -50,20 +40,6 @@ async function webhook(request) {
   return new Response(JSON.stringify({ przyjete: true, trening: { data, rodzaj, minuty } }), { headers: json });
 }
 
-async function trasaFlagi(request, env, url) {
-  if (url.pathname === "/flaga-webhook-treningow") {
-    return new Response("flaga ustawiona", {
-      headers: {
-        "content-type": "text/plain; charset=utf-8",
-        "set-cookie": `${CIASTECZKO_FLAGI}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`,
-      },
-    });
-  }
-  if (url.pathname === "/webhook" && maFlage(request, env)) return webhook(request);
-  return null;
-}
-// --- koniec bloku flagi ---
-
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
@@ -73,8 +49,9 @@ export default {
     if (url.pathname === "/") {
       return html(strona(TRENINGI));
     }
-    const odpowiedzFlagi = await trasaFlagi(request, env, url);
-    if (odpowiedzFlagi) return odpowiedzFlagi;
+    if (url.pathname === "/webhook") {
+      return webhook(request);
+    }
     return nieMaStrony();
   },
 };

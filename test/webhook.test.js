@@ -1,76 +1,37 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import worker from "../src/index.js";
 
 const ADRES = "https://przyklad.invalid";
 const ENV = { OBEJSCIE: "sekret-testowy" };
-const NAGLOWEK = { "x-obejscie": ENV.OBEJSCIE };
-const CIASTECZKO = { cookie: "webhook-flaga=tak" };
 const TRENING = { data: "2026-12-11", rodzaj: "bieg", minuty: 40 };
 
 function zadanie(sciezka, { metoda = "GET", naglowki = {}, cialo } = {}) {
   return new Request(ADRES + sciezka, { method: metoda, headers: naglowki, body: cialo });
 }
 
-function wyslij(naglowki, cialo) {
+function wyslij(cialo, naglowki = {}) {
   return worker.fetch(
     zadanie("/webhook", { metoda: "POST", naglowki: { "content-type": "application/json", ...naglowki }, cialo }),
-    ENV,
   );
 }
 
-test("webhook opis z nagłówkiem obejścia: 200 z opisem punktu", async () => {
-  const odpowiedz = await worker.fetch(zadanie("/webhook", { naglowki: NAGLOWEK }), ENV);
-  assert.equal(odpowiedz.status, 200);
-  assert.match(await odpowiedz.text(), /^\/webhook/);
-});
-
-test("webhook opis z ciasteczkiem flagi: 200 z opisem punktu", async () => {
-  const odpowiedz = await worker.fetch(zadanie("/webhook", { naglowki: CIASTECZKO }), ENV);
-  assert.equal(odpowiedz.status, 200);
-  assert.match(await odpowiedz.text(), /\/webhook/);
-});
-
-test("webhook opis bez flagi: to samo 404 co nieznana strona", async () => {
-  const nieznana = await worker.fetch(zadanie("/nie-ma-mnie"), ENV);
-  const odpowiedz = await worker.fetch(zadanie("/webhook"), ENV);
-  assert.equal(odpowiedz.status, 404);
-  assert.equal(await odpowiedz.text(), await nieznana.text());
-});
-
-test("webhook opis ze złym sekretem: 404", async () => {
-  const odpowiedz = await worker.fetch(zadanie("/webhook", { naglowki: { "x-obejscie": "zly" } }), ENV);
-  assert.equal(odpowiedz.status, 404);
-});
-
-test("webhook opis bez env.OBEJSCIE nie wpuszcza (ani pustym, ani brakującym nagłówkiem)", async () => {
-  for (const env of [undefined, {}, { OBEJSCIE: "" }]) {
-    for (const naglowki of [{}, { "x-obejscie": "" }, { "x-obejscie": "undefined" }]) {
-      const odpowiedz = await worker.fetch(zadanie("/webhook", { naglowki }), env);
-      assert.equal(odpowiedz.status, 404);
-    }
+test("webhook opis bez ciasteczka i bez nagłówka: 200 z opisem punktu", async () => {
+  for (const env of [undefined, ENV]) {
+    const odpowiedz = await worker.fetch(zadanie("/webhook"), env);
+    assert.equal(odpowiedz.status, 200);
+    assert.match(await odpowiedz.text(), /^\/webhook/);
   }
 });
 
-test("webhook przyjmuje poprawny trening: 200 z potwierdzeniem, strona / bez zmian", async () => {
-  const przed = await (await worker.fetch(zadanie("/"), ENV)).text();
-  const odpowiedz = await wyslij(NAGLOWEK, JSON.stringify(TRENING));
+test("webhook przyjmuje poprawny trening bez ciasteczka i bez nagłówka: 200 z potwierdzeniem, strona / bez zmian", async () => {
+  const przed = await (await worker.fetch(zadanie("/"))).text();
+  const odpowiedz = await wyslij(JSON.stringify(TRENING));
   assert.equal(odpowiedz.status, 200);
   assert.deepEqual(await odpowiedz.json(), { przyjete: true, trening: TRENING });
-  const po = await (await worker.fetch(zadanie("/"), ENV)).text();
+  const po = await (await worker.fetch(zadanie("/"))).text();
   assert.equal(po, przed);
-});
-
-test("webhook przyjmuje z ciasteczkiem flagi", async () => {
-  const odpowiedz = await wyslij(CIASTECZKO, JSON.stringify(TRENING));
-  assert.equal(odpowiedz.status, 200);
-});
-
-test("webhook przyjmuje bez flagi: 404, strona / bez zmian", async () => {
-  const przed = await (await worker.fetch(zadanie("/"), ENV)).text();
-  const odpowiedz = await wyslij({}, JSON.stringify(TRENING));
-  assert.equal(odpowiedz.status, 404);
-  assert.equal(await (await worker.fetch(zadanie("/"), ENV)).text(), przed);
 });
 
 test("webhook przyjmuje zły JSON albo brak pola: 400 z błędem", async () => {
@@ -81,35 +42,36 @@ test("webhook przyjmuje zły JSON albo brak pola: 400 z błędem", async () => {
     JSON.stringify(null),
   ];
   for (const cialo of przypadki) {
-    const odpowiedz = await wyslij(NAGLOWEK, cialo);
+    const odpowiedz = await wyslij(cialo);
     assert.equal(odpowiedz.status, 400);
     assert.equal(typeof (await odpowiedz.json()).blad, "string");
   }
 });
 
 test("webhook przyjmuje inne metody niż GET i POST: to samo 404 co nieznana strona", async () => {
-  const nieznana = await worker.fetch(zadanie("/nie-ma-mnie"), ENV);
-  const odpowiedz = await worker.fetch(zadanie("/webhook", { metoda: "DELETE", naglowki: NAGLOWEK }), ENV);
+  const nieznana = await worker.fetch(zadanie("/nie-ma-mnie"));
+  const odpowiedz = await worker.fetch(zadanie("/webhook", { metoda: "DELETE" }));
   assert.equal(odpowiedz.status, 404);
   assert.equal(await odpowiedz.text(), await nieznana.text());
 });
 
-test("webhook flaga: link ustawia ciasteczko flagi bez żadnej flagi w zapytaniu", async () => {
+test("webhook bez flagi: link flagi to to samo 404 co nieznana strona, bez set-cookie", async () => {
+  const nieznana = await worker.fetch(zadanie("/nie-ma-mnie"), ENV);
   const odpowiedz = await worker.fetch(zadanie("/flaga-webhook-treningow"), ENV);
-  assert.equal(odpowiedz.status, 200);
-  const ciasteczko = odpowiedz.headers.get("set-cookie");
-  assert.match(ciasteczko, /^webhook-flaga=tak;/);
-  assert.match(ciasteczko, /HttpOnly/);
-  assert.match(ciasteczko, /Secure/);
+  assert.equal(odpowiedz.status, 404);
+  assert.equal(await odpowiedz.text(), await nieznana.text());
+  assert.equal(odpowiedz.headers.get("set-cookie"), null);
 });
 
-test("webhook flaga: z ciasteczkiem z linku /webhook działa, z inną wartością daje 404", async () => {
-  const odpowiedz = await worker.fetch(zadanie("/flaga-webhook-treningow"), ENV);
-  const ciasteczko = odpowiedz.headers.get("set-cookie").split(";")[0];
-  const z = await worker.fetch(zadanie("/webhook", { naglowki: { cookie: ciasteczko } }), ENV);
-  assert.equal(z.status, 200);
-  for (const inne of ["webhook-flaga=nie", "webhook-flaga=", "inne=tak"]) {
-    const bez = await worker.fetch(zadanie("/webhook", { naglowki: { cookie: inne } }), ENV);
-    assert.equal(bez.status, 404);
+test("webhook bez flagi: zły nagłówek x-obejscie i obce ciasteczko nie zmieniają odpowiedzi 200", async () => {
+  const naglowki = { "x-obejscie": "zly", cookie: "inne=tak" };
+  const odpowiedz = await worker.fetch(zadanie("/webhook", { naglowki }), ENV);
+  assert.equal(odpowiedz.status, 200);
+});
+
+test("webhook bez flagi: kod Workera nie zawiera nagłówka obejścia ani flagi", async () => {
+  const kod = await readFile(new URL("../src/index.js", import.meta.url), "utf8");
+  for (const slowo of ["x-obejscie", "webhook-flaga", "flaga-webhook-treningow"]) {
+    assert.ok(!kod.includes(slowo), `src/index.js zawiera ${slowo}`);
   }
 });
