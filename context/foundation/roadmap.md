@@ -70,3 +70,4 @@ top_blocker: none
 ## Done
 
 - **S-02: Webhook treningów** — Archived 2026-12-12 → `context/archive/2026-12-12-webhook-treningow/`. Lesson: —.
+- **S-03: Zdjęcie flagi części webhooka** — Archived 2026-12-12 → `context/archive/2026-12-12-zdjecie-flagi-webhooka/`. Lesson: —.

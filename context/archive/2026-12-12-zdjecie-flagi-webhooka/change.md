@@ -1,10 +1,10 @@
 ---
 change_id: zdjecie-flagi-webhooka
 title: Punkt /webhook działa dla każdego, bez flagi części
-status: impl_reviewed
+status: archived
 created: 2026-12-12
 updated: 2026-12-12
-archived_at: null
+archived_at: 2026-12-12T12:49:55Z
 ---
 
 ## Notes
