@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje trening z aplikacji zegarka
-status: implemented
+status: impl_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -101,6 +101,10 @@ archived_at: null
 - F2 — Walidacja pól POST i 405 ponad najmniejszą zmianę (WARNING, „Decyzje planu”, Phase 1): AUTO-FIX (da się mniej): sprawdzanie formatu dat i liczb oraz gałąź 405 to kod ponad kryteria W1–W3, które dalej przejdą z samym 400 dla złego kształtu (brak `data`, `rodzaj` albo `minuty`), a decyzja o kształcie treningu to decyzja agenta, więc nie trafia na bramkę 1. · commit 675cbc5
 - F3 — Starter i jego test: kruche miejsca wzoru `na_zywo.js` (OBSERVATION, Phase 2 pkt 1 i 3): AUTO-SKIP (przypadek szczególny): zamknięcie serwera w `finally` i czyste środowisko testu startera dotyczą porażki zapisu wyniku albo odziedziczonych zmiennych `NA_ZYWO_*`, których normalna ścieżka z `change.md` nie zawiera, a przy błędzie proces i tak kończy się wyjątkiem.
 - F4 — Zdjęcie flagi dotknie też testów i startera (OBSERVATION, Overview): AUTO-SKIP (styl): to uwaga o opisie zdjęcia flagi, bez zmiany planu, bo testy i starter zmieni osobna zmiana usuwająca flagę.
+
+### context/changes/webhook-treningow/reviews/impl-review.md
+
+- F1 — Ciasteczko flagi ma stałą wartość, a link flagi nie wygasa (OBSERVATION, src/index.js:14): AUTO-SKIP (przypadek szczególny): stała wartość ciasteczka i brak wygasania linku flagi to atak kogoś, kto zna link albo sekret, a tego `change.md` wprost nie obejmuje w „Nie chroni przed”. Zgadza się to też z decyzją planu, a flagę zdejmuje osobna mała zmiana.
 
 ## Zatrzymania autopilota
 
