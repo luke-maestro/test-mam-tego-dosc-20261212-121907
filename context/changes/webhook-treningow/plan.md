@@ -181,6 +181,6 @@ Starter z dwiema nazwami sprawdzeń, linie w `CLAUDE.md`, test startera na insta
 
 #### Automated
 
-- [x] 2.1 Starter passes for both names on the local instance
-- [x] 2.2 Full suite passes
-- [x] 2.3 Changed files outside `context/` are in the plan
+- [x] 2.1 Starter passes for both names on the local instance — f36cb70
+- [x] 2.2 Full suite passes — f36cb70
+- [x] 2.3 Changed files outside `context/` are in the plan — f36cb70
