@@ -1,7 +1,7 @@
 ---
 change_id: zdjecie-flagi-webhooka
 title: Punkt /webhook działa dla każdego, bez flagi części
-status: preparing
+status: planned
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -84,3 +84,5 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: zakres · krok: intent · pytanie: wiersz 1: czy zdjęcie flagi wymaga pytania do człowieka (technika) · rekomendacja: bez pytania, zdjęcie flagi części nie upublicznia aplikacji · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (reguła z docs/sesja/koniec-kawalka-aplikacji.md)
+- rodzaj: zakres · krok: plan · pytanie: czy `opis()` w starterze zachowuje drugie żądanie bez nagłówków, czy wystarczy jedno GET z nagłówkami (technika) · rekomendacja: na instancji lokalnej żądania bez żadnych nagłówków z wymaganym 200, pod adresem zdalnym jedno żądanie z nagłówkami ochrony, bo ochrona adresu odrzuciłaby żądanie bez obejścia · wybór: rekomendacja · rozstrzygnął: agent · granica: 1 sam (decyzja techniczna planu)
+- rodzaj: zakres · krok: plan · pytanie: czy usunąć parametr `env = {}` z `fetch` w Workerze (technika) · rekomendacja: zostawić, bo `narzedzia/lokalnie.js` i testy wywołują `fetch` z `env`, a usunięcie nic nie daje · wybór: rekomendacja · rozstrzygnął: agent · granica: 1 sam (decyzja techniczna planu)
