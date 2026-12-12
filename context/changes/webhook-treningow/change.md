@@ -101,3 +101,7 @@ archived_at: null
 - F2 — Walidacja pól POST i 405 ponad najmniejszą zmianę (WARNING, „Decyzje planu”, Phase 1): AUTO-FIX (da się mniej): sprawdzanie formatu dat i liczb oraz gałąź 405 to kod ponad kryteria W1–W3, które dalej przejdą z samym 400 dla złego kształtu (brak `data`, `rodzaj` albo `minuty`), a decyzja o kształcie treningu to decyzja agenta, więc nie trafia na bramkę 1. · commit 675cbc5
 - F3 — Starter i jego test: kruche miejsca wzoru `na_zywo.js` (OBSERVATION, Phase 2 pkt 1 i 3): AUTO-SKIP (przypadek szczególny): zamknięcie serwera w `finally` i czyste środowisko testu startera dotyczą porażki zapisu wyniku albo odziedziczonych zmiennych `NA_ZYWO_*`, których normalna ścieżka z `change.md` nie zawiera, a przy błędzie proces i tak kończy się wyjątkiem.
 - F4 — Zdjęcie flagi dotknie też testów i startera (OBSERVATION, Overview): AUTO-SKIP (styl): to uwaga o opisie zdjęcia flagi, bez zmiany planu, bo testy i starter zmieni osobna zmiana usuwająca flagę.
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-12 12:32 · krok: implement · powód: odmowa uprawnień: Bash: cd /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/projekty/dziennik-treningow; git add narzedzia/na_zywo_webhook.js test/na-zywo-webhook.test.js CLAUDE.md context/changes/webhook-treningow/plan.md context/changes/webhook-treningow/runs/2026-12-12-122947-goal-implement.md; git status… · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
