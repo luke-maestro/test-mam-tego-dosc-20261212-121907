@@ -1,7 +1,7 @@
 ---
 change_id: zdjecie-flagi-webhooka
 title: Punkt /webhook działa dla każdego, bez flagi części
-status: implemented
+status: impl_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -95,3 +95,10 @@ archived_at: null
 - F2 — Ścieżka `validate_change.py` w kryterium 2.3 i w tabeli decyzji nie istnieje (CRITICAL, Phase 2 — Success Criteria 2.3): AUTO-FIX (normalne używanie): Skryptu `validate_change.py` nie ma pod ścieżką z planu, więc polecenie 2.3 kończy się błędem i Z5 nie przejdzie. Poprawka podmienia w planie ścieżkę na istniejącą, z folderu Factory, a tekst Z5 w `change.md` zostaje bez zmian. · commit fcae830
 - F3 — Kryterium 1.2 uruchamia cały plik testów w fazie przed ostatnią (WARNING, Phase 1 — Success Criteria 1.2): AUTO-SKIP (styl): `node --test test/strona.test.js` uruchamia dwa istniejące przypadki, więc kryterium 1.2 przechodzi i niczego nie łamie. Filtr przypadków dałby tu tylko porządek w opisie kryterium.
 - F4 — Dokumenty `context/foundation/` dalej opisują flagę w kodzie (OBSERVATION, poza zakresem): AUTO-SKIP (styl): Opisy flagi w `infrastructure.md` i `test-plan.md` są nieaktualne, ale to tylko opis w dokumentach poza zakresem `change.md`. Uwaga zostaje jedną linią w raporcie, a poprawka pójdzie osobną zmianą dokumentów.
+
+### context/changes/zdjecie-flagi-webhooka/reviews/impl-review.md
+
+- F1 — Dokumenty foundation dalej opisują flagę w kodzie (OBSERVATION, context/foundation/infrastructure.md:6, context/foundation/test-plan.md:15): AUTO-SKIP (styl): Nieaktualny opis flagi w dokumentach poza zakresem `change.md`; poprawka pójdzie osobną zmianą dokumentów.
+- F2 — CLAUDE.md:22 mówi, że startery wysyłają X-Obejscie (OBSERVATION, CLAUDE.md:22): AUTO-SKIP (styl): Nieprecyzyjna linia opisu, żadne kryterium się nie psuje; zmiana `CLAUDE.md` ogranicza się do wstępu.
+- F3 — Opis w planie i zmiana prd.md rozjeżdżają się z planem (OBSERVATION, plan.md:153, context/foundation/prd.md): AUTO-SKIP (styl): Dotyczy tylko opisu planu; kod i kryteria Z1–Z5 przechodzą.
+- F4 — POST /webhook nie waliduje typów ani zakresów pól (OBSERVATION, src/index.js): AUTO-SKIP (przypadek szczególny): Zachowanie z S-02, punkt niczego nie zapisuje, model zagrożenia nie chroni przed nadużyciem otwartego punktu.
