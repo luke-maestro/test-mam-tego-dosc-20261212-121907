@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje trening z aplikacji zegarka
-status: planned
+status: plan_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -91,3 +91,13 @@ archived_at: null
 - rodzaj: inne · krok: plan · pytanie: zachowanie /webhook z flagą przy złym JSON (400) i innych metodach (405) (technika) · rekomendacja: 400 z JSON `{blad}` dla złego kształtu, 405 z `Allow: GET, POST` dla innych metod · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
 - rodzaj: inne · krok: plan · pytanie: format wyniku startera dla dwóch nazw sprawdzeń i brzmienie linii w ## Sprawdzenie na żywo (technika) · rekomendacja: jeden starter z nazwą w argumencie, jedno polecenie i jeden plik wyniku na nazwę, jak linia „strona” · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
 - rodzaj: inne · krok: plan · pytanie: ścieżka validate_change.py z W5 nie istnieje, a reguła 6 wymaga zmienionych plików w planie (technika) · rekomendacja: kryterium planu używa istniejącej ścieżki skilla kroku, treść kryterium bez zmian; plan wymienia wszystkie pliki poza context/ · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+- rodzaj: inne · krok: plan-review · pytanie: czy /webhook z flagą ma osobno odpowiadać 405 na inne metody i sprawdzać format dat i liczb w POST (technika) · rekomendacja: nie; inne metody dają 404 jak nieznana strona, a POST dostaje 400 tylko gdy nie jest JSON-em z polami data, rodzaj, minuty · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+
+## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/plan-review.md
+
+- F1 — Kryterium 2.3 wskazuje nieistniejący `validate_change.py` (WARNING, Phase 2 — Success Criteria): AUTO-FIX (normalne używanie): kryterium 2.3 wskazuje nieistniejący `validate_change.py`, więc nie przejdzie przy budowie, a poprawka (ścieżka Factory w planie, treść reguły 6 bez zmian) mieści się w intencji i nie dotyka ścieżek chronionych. · commit 675cbc5 · commit 55bd7a2 (poprawka po sprawdzeniu zamknięcia)
+- F2 — Walidacja pól POST i 405 ponad najmniejszą zmianę (WARNING, „Decyzje planu”, Phase 1): AUTO-FIX (da się mniej): sprawdzanie formatu dat i liczb oraz gałąź 405 to kod ponad kryteria W1–W3, które dalej przejdą z samym 400 dla złego kształtu (brak `data`, `rodzaj` albo `minuty`), a decyzja o kształcie treningu to decyzja agenta, więc nie trafia na bramkę 1. · commit 675cbc5
+- F3 — Starter i jego test: kruche miejsca wzoru `na_zywo.js` (OBSERVATION, Phase 2 pkt 1 i 3): AUTO-SKIP (przypadek szczególny): zamknięcie serwera w `finally` i czyste środowisko testu startera dotyczą porażki zapisu wyniku albo odziedziczonych zmiennych `NA_ZYWO_*`, których normalna ścieżka z `change.md` nie zawiera, a przy błędzie proces i tak kończy się wyjątkiem.
+- F4 — Zdjęcie flagi dotknie też testów i startera (OBSERVATION, Overview): AUTO-SKIP (styl): to uwaga o opisie zdjęcia flagi, bez zmiany planu, bo testy i starter zmieni osobna zmiana usuwająca flagę.
