@@ -27,7 +27,7 @@ Cały kod flagi leży w jednym bloku `src/index.js:19-65`, jedyną bramką jest 
 
 - `src/index.js:62` — jedyna bramka `maFlage`; po jej usunięciu `webhook(request)` jest osiągalny wprost.
 - `.github/workflows/wgranie.yml:25-26` i `start.yml:22-23` przekazują `OBEJSCIE` jako `--var` i zostają: zmiennej nie ruszamy (Ograniczenia w `change.md`), tylko Worker jej już nie czyta.
-- `CLAUDE.md:3` to jedyne miejsce w pliku z „flag”; linia :22 o `OBEJSCIE` i `X-Obejscie` dotyczy ochrony pierwszej publikacji i zostaje.
+- `CLAUDE.md:3` to jedyne miejsce w pliku z wzmianką o fladze części (podciąg „flag” jest jeszcze w ścieżce sekretu w `## Dostępy`, :28, która zostaje); linia :22 o `OBEJSCIE` i `X-Obejscie` dotyczy ochrony pierwszej publikacji i zostaje.
 
 ## Decyzje planu
 
@@ -37,7 +37,7 @@ Cały kod flagi leży w jednym bloku `src/index.js:19-65`, jedyną bramką jest 
 | Czy usunąć `env = {}` z `fetch` (Open Questions 2) | Zostaje bez zmian | `narzedzia/lokalnie.js` i testy wywołują `fetch` z `env`, a usunięcie parametru nic nie daje |
 | Czy zmieniać `test/na-zywo-webhook.test.js` | Bez zmian | Z4 wskazuje ten plik jako sprawdzenie; test nie zakłada flagi, zaczyna przechodzić po poprawce startera |
 | Czy dodać test, który szuka słów we wstępie `CLAUDE.md` | Nie; Z3 w części o `CLAUDE.md` sprawdza kryterium Automated z `grep` i przegląd kodu | Test szukający słów w tekście instrukcji jest testem słów, którego plan nie dodaje; test na kod Workera (brak `x-obejscie`, `webhook-flaga` w `src/index.js`) jest dozwolony, bo sprawdza kod |
-| Ścieżka skryptu `validate_change.py` w Z5 | Kryterium używa ścieżki skilli kroku `/tmp/przebieg-rozmowy-4z44cwqw/grupa-1/publikacja-flaga/stan/skille-krokow/8a2b46c8906cf141/.claude/skills/impl-review/scripts/validate_change.py` | Ścieżka z `change.md` (`publikacja-flaga/skille/...`) nie istnieje na tej maszynie, a ten sam skrypt leży pod podaną |
+| Ścieżka skryptu `validate_change.py` w Z5 | Kryterium używa ścieżki z folderu Factory `/tmp/przebieg-rozmowy-4z44cwqw/grupa-1/kopia/skills/impl-review/scripts/validate_change.py` | Ścieżka z `change.md` (`publikacja-flaga/skille/...`) i ścieżka `.../skille-krokow/8a2b46c8906cf141/...` nie istnieją na tej maszynie (`ls`); skrypt leży w folderze Factory. Sprawdzenie (reguła 6) to to samo, zmienia się tylko miejsce skryptu |
 | Kolejność faz | Faza 1: Worker i testy webhooka; faza 2: starter, `CLAUDE.md`, pełny zestaw | Faza 1 łamie `test/na-zywo-webhook.test.js` do czasu poprawki startera, więc pełny zestaw stoi dopiero w fazie 2 |
 
 ## What We're NOT Doing
@@ -117,15 +117,15 @@ Starter przestaje zakładać flagę, wstęp `CLAUDE.md` przestaje o niej mówić
 
 **Intent**: Usunąć ostatnie zdanie wstępu (linia 3) o webhooku za flagą części i polu „flaga części”; reszta pliku, w tym linia o `OBEJSCIE` w `## Uruchomienie lokalne`, `## Dostępy`, `## Sprawdzenie na żywo` i `## Wdrożenie`, bez zmian.
 
-**Contract**: Wstęp kończy się na zdaniu o `Wymagania: ... infrastructure.md.`; żadne słowo „flag” nie zostaje w pliku.
+**Contract**: Wstęp kończy się na zdaniu o `Wymagania: ... infrastructure.md.`; żadna wzmianka o fladze części nie zostaje w pliku (ścieżka sekretu w `## Dostępy` zawiera `publikacja-flaga` i zostaje bez zmian).
 
 ### Success Criteria:
 
 #### Automated Verification:
 
 - Starter przechodzi na instancji lokalnej: `node --test test/na-zywo-webhook.test.js` (oba testy „na zywo webhook-opis…” i „na zywo webhook-przyjecie…” muszą się uruchomić)
-- `CLAUDE.md` bez flagi: `grep -c "flag" CLAUDE.md` zwraca 0 (kod wyjścia 1 z liczbą 0)
-- Pełny zestaw i zmienione pliki w planie: `node --test && python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/publikacja-flaga/stan/skille-krokow/8a2b46c8906cf141/.claude/skills/impl-review/scripts/validate_change.py zdjecie-flagi-webhooka --rules 6`
+- `CLAUDE.md` bez flagi części: `grep -c "flag.* części" CLAUDE.md` zwraca 0 (kod wyjścia 1 z liczbą 0); nie `grep -c "flag"`, bo ścieżka sekretu w `## Dostępy` zawiera `publikacja-flaga`
+- Pełny zestaw i zmienione pliki w planie: `node --test && python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/kopia/skills/impl-review/scripts/validate_change.py zdjecie-flagi-webhooka --rules 6`
 
 ---
 
