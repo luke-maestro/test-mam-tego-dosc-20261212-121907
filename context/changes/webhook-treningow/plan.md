@@ -172,10 +172,10 @@ Starter z dwiema nazwami sprawdzeń, linie w `CLAUDE.md`, test startera na insta
 
 #### Automated
 
-- [ ] 1.1 Cases „webhook opis” pass and run
-- [ ] 1.2 Cases „webhook przyjmuje” pass and run
-- [ ] 1.3 Cases „webhook flaga” pass and run
-- [ ] 1.4 Existing page cases still pass
+- [x] 1.1 Cases „webhook opis” pass and run
+- [x] 1.2 Cases „webhook przyjmuje” pass and run
+- [x] 1.3 Cases „webhook flaga” pass and run
+- [x] 1.4 Existing page cases still pass
 
 ### Phase 2: Starter sprawdzenia na żywo i zamknięcie zmiany
 

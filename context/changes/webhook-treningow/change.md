@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje trening z aplikacji zegarka
-status: plan_reviewed
+status: implementing
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
