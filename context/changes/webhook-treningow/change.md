@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Punkt /webhook przyjmuje trening z aplikacji zegarka
-status: preparing
+status: planned
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -87,3 +87,7 @@ archived_at: null
 
 - rodzaj: inne · krok: dostępy · pytanie: Opis: dopisanie do ## Wdrożenie pola flaga części /flaga-webhook-treningow, za którym idzie punkt /webhook. Rekomendacja: zgoda na jedną linię. Pytanie: czy zgadzasz się na dopisanie linii flaga części do Wdrożenia? (odpowiedź człowieka: „Tak, zgadzam się na dopisanie linii flaga części do Wdrożenia”) · rekomendacja: zgoda · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 14 pytaj mnie (dostępy i sekrety kawałka)
 - rodzaj: inne · krok: intent · pytanie: wiersz 4: jaki kształt ma trening wysyłany przez zegarek (technika) · rekomendacja: JSON z polami data, rodzaj, minuty jak pozycja listy · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+- rodzaj: inne · krok: plan · pytanie: wartość i atrybuty ciasteczka flagi części (technika) · rekomendacja: `webhook-flaga=tak; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400` · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+- rodzaj: inne · krok: plan · pytanie: zachowanie /webhook z flagą przy złym JSON (400) i innych metodach (405) (technika) · rekomendacja: 400 z JSON `{blad}` dla złego kształtu, 405 z `Allow: GET, POST` dla innych metod · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+- rodzaj: inne · krok: plan · pytanie: format wyniku startera dla dwóch nazw sprawdzeń i brzmienie linii w ## Sprawdzenie na żywo (technika) · rekomendacja: jeden starter z nazwą w argumencie, jedno polecenie i jeden plik wyniku na nazwę, jak linia „strona” · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
+- rodzaj: inne · krok: plan · pytanie: ścieżka validate_change.py z W5 nie istnieje, a reguła 6 wymaga zmienionych plików w planie (technika) · rekomendacja: kryterium planu używa istniejącej ścieżki skilla kroku, treść kryterium bez zmian; plan wymienia wszystkie pliki poza context/ · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (decyzja techniczna)
