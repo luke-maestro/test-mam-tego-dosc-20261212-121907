@@ -148,6 +148,6 @@ Starter przestaje zakładać flagę, wstęp `CLAUDE.md` przestaje o niej mówić
 
 #### Automated
 
-- [x] 2.1 Starter przechodzi na instancji lokalnej (`test/na-zywo-webhook.test.js`)
-- [x] 2.2 `CLAUDE.md` bez flagi (`grep -c "flag"` zwraca 0)
-- [x] 2.3 Pełny zestaw i zmienione pliki w planie (`node --test` i `validate_change.py --rules 6`)
+- [x] 2.1 Starter przechodzi na instancji lokalnej (`test/na-zywo-webhook.test.js`) — 9f5713b
+- [x] 2.2 `CLAUDE.md` bez flagi (`grep -c "flag"` zwraca 0) — 9f5713b
+- [x] 2.3 Pełny zestaw i zmienione pliki w planie (`node --test` i `validate_change.py --rules 6`) — 9f5713b
