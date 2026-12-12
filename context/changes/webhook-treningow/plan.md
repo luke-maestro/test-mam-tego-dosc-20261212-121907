@@ -20,7 +20,7 @@ Stan kodu opisuje `research.md` (sekcje „Worker”, „Sekret `OBEJSCIE` w śr
 
 - `narzedzia/lokalnie.js:16-17` przekazuje `env` do `worker.fetch(request, env)` i przepuszcza treść POST oraz nagłówki, więc lokalna instancja nie wymaga zmian.
 - `narzedzia/na_zywo.js` jest wzorem startera; zostaje nietknięty (zmiana kodu dotyczy `src/index.js` i nowych plików).
-- `validate_change.py` z W5 jest wywoływany w `change.md` pod ścieżką, której nie ma (`publikacja-flaga/skille/...`); istnieje wersja w skillu kroku.
+- `validate_change.py` z W5 jest wywoływany w `change.md` pod ścieżką, której nie ma (`publikacja-flaga/skille/...`); stała kopia jest w folderze Factory (`/tmp/przebieg-rozmowy-4z44cwqw/grupa-1/kopia/skills/impl-review/scripts/validate_change.py`).
 
 ## Desired End State
 
@@ -44,15 +44,15 @@ Stan kodu opisuje `research.md` (sekcje „Worker”, „Sekret `OBEJSCIE` w śr
 | Nagłówek obejścia | `X-Obejscie` równy niepustemu `env.OBEJSCIE`; brak `env` albo pusty sekret nigdy nie wpuszcza | Pułapka z research: `undefined === undefined` nie może otworzyć punktu. |
 | Odpowiedź linku flagi | 200, tekst „flaga ustawiona”, z `Set-Cookie`; link nie wymaga flagi | W3: link jest sposobem wejścia, a model zagrożenia (`change.md`) zakłada, że znający link ma dostęp. |
 | Bez flagi | Ta sama odpowiedź co nieznana strona (wspólna funkcja 404) dla każdej metody | Punkt nie może się ujawniać; research, Architecture Insights. |
-| Metody z flagą | GET → opis, POST → potwierdzenie, inne → 405 z `Allow: GET, POST` | Open Question z research; kryteria milczą, 405 to najmniej zaskakująca odpowiedź. |
-| Walidacja POST | Zły JSON albo brak/zły typ pola (`data` jako `RRRR-MM-DD`, `rodzaj` niepusty tekst, `minuty` dodatnia liczba całkowita) → 400 z JSON `{blad}`; nic nie jest zapisywane | Open Question z research; zegarek ma dostać jasne „nie przyjęto”, a potwierdzenie ma znaczyć, że kształt jest poprawny. |
+| Metody z flagą | GET → opis, POST → potwierdzenie, inne → to samo 404 co nieznana strona | Open Question z research; kryteria milczą, a osobna gałąź 405 to kod ponad kryteria (plan-review F2). |
+| Walidacja POST | Treść, która nie jest JSON-em z obecnymi polami `data`, `rodzaj`, `minuty` → 400 z JSON `{blad}`; formatu dat i typów liczb nie sprawdzamy; nic nie jest zapisywane | Open Question z research; zegarek ma dostać jasne „nie przyjęto” dla złego kształtu, a reszta walidacji to kod ponad kryteria (plan-review F2). |
 | Potwierdzenie | 200 `application/json`: `{"przyjete":true,"trening":{data,rodzaj,minuty}}` | Wartości odesłane z żądania, bez dotykania `TRENINGI` (W2: `/` po wysłaniu taka sama). |
 | Opis punktu | `text/plain`, zaczyna się od `/webhook`, mówi: POST z JSON `{data, rodzaj, minuty}`, odpowiedź 200 z potwierdzeniem, trening nie jest zapisywany | W1 i starter sprawdzają, że odpowiedź zawiera `/webhook`. |
 | Kształt kodu flagi | Funkcja `maFlage(request, env)` plus jeden blok tras `/flaga-webhook-treningow` i `/webhook` w `fetch` | Zdjęcie flagi ma być małą zmianą: usunięcie wywołania i funkcji. |
 | Format startera | Jeden plik, nazwa sprawdzenia w pierwszym argumencie; każda nazwa to jedno polecenie w `## Sprawdzenie na żywo` i jeden plik wyniku w `NA_ZYWO_WYNIK` (jak linia „strona”) | Open Question z research; zgodne ze wzorem „jedno polecenie na nazwę”, bez zmiany formatu pliku wyniku. |
 | Sprawdzenie „bez flagi” w starterze | Zapytanie bez nagłówka obejścia i bez ciasteczka musi dać 404; flaga w zapytaniach z flagą jak w `na_zywo.js` (lokalnie `X-Obejscie` z losowym sekretem, na żywo nagłówek i ciasteczko z `NA_ZYWO_*`) | Stan końcowy ze `change.md`: „z flagą 200, bez flagi 404”. |
 | Test startera | `test/na-zywo-webhook.test.js` czyta polecenia obu nazw z `## Sprawdzenie na żywo` w `CLAUDE.md`, uruchamia je z wolnym `PORT` i tymczasowym `NA_ZYWO_WYNIK` i sprawdza `przeszło` | W4 wymaga linii w CLAUDE.md i wyniku na instancji lokalnej; jeden test obu sprawdza oba. |
-| Ścieżka `validate_change.py` w W5 | Kryterium planu używa istniejącej ścieżki z `.claude/skills/impl-review/scripts/` kroku, nie ścieżki z `change.md` | Ścieżka z `change.md` nie istnieje; treść kryterium (reguła 6) zostaje ta sama, więc nie zmieniam kryteriów. |
+| Ścieżka `validate_change.py` w W5 | Kryterium planu używa istniejącej ścieżki Factory `/tmp/przebieg-rozmowy-4z44cwqw/grupa-1/kopia/skills/impl-review/scripts/validate_change.py`, nie ścieżki z `change.md` | Ścieżka z `change.md` nie istnieje; treść kryterium (reguła 6) zostaje ta sama, więc nie zmieniam kryteriów. |
 | Pytania do człowieka | Brak | Zmieniane pliki to pliki aplikacji, nie ścieżki z `docs/zgoda-czlowieka.md`; brak płatnych przebiegów i wysyłki danych; `## Wdrożenie`, `## Dostępy`, `## Zgody` zostają bez zmian. |
 
 ## What We're NOT Doing
@@ -85,7 +85,7 @@ Worker rozpoznaje flagę, obsługuje link flagi oraz GET i POST na `/webhook`; b
 
 **File**: `src/index.js`
 
-**Intent**: Dodać do `fetch` drugi argument `env`, link flagi, `/webhook` (GET/POST/inne metody) i funkcję flagi według „Decyzje planu”. Odpowiedź bez flagi to to samo 404 co dla nieznanej strony.
+**Intent**: Dodać do `fetch` drugi argument `env`, link flagi, `/webhook` (GET/POST; inne metody jak 404) i funkcję flagi według „Decyzje planu”. Odpowiedź bez flagi to to samo 404 co dla nieznanej strony.
 
 **Contract**: `fetch(request, env = {})`; funkcja `maFlage(request, env)` zwraca prawdę dla ciasteczka `webhook-flaga=tak` albo nagłówka `X-Obejscie` równego niepustemu `env.OBEJSCIE`; trasa `/flaga-webhook-treningow` ustawia ciasteczko `Set-Cookie` z atrybutami z „Decyzje planu”; `/zdrowie`, `/` i `TRENINGI` bez zmian.
 
@@ -93,7 +93,7 @@ Worker rozpoznaje flagę, obsługuje link flagi oraz GET i POST na `/webhook`; b
 
 **File**: `test/webhook.test.js`
 
-**Intent**: Testy `worker.fetch(Request, env)` z własnym sekretem w `env`, w trzech grupach nazwanych tak, by pasowały do wzorców kryteriów: „webhook opis …” (W1), „webhook przyjmuje …” (W2), „webhook flaga …” (W3). Grupy pokrywają: z nagłówkiem i z ciasteczkiem, bez flagi (404), zły sekret, brak `env.OBEJSCIE` (nie wpuszcza), POST poprawny, POST zły JSON (400), inna metoda (405), `/` identyczne przed i po POST, link flagi ustawia ciasteczko, inna wartość ciasteczka daje 404.
+**Intent**: Testy `worker.fetch(Request, env)` z własnym sekretem w `env`, w trzech grupach nazwanych tak, by pasowały do wzorców kryteriów: „webhook opis …” (W1), „webhook przyjmuje …” (W2), „webhook flaga …” (W3). Grupy pokrywają: z nagłówkiem i z ciasteczkiem, bez flagi (404), zły sekret, brak `env.OBEJSCIE` (nie wpuszcza), POST poprawny, POST zły JSON albo brak pola (400), `/` identyczne przed i po POST, link flagi ustawia ciasteczko, inna wartość ciasteczka daje 404.
 
 **Contract**: Pliki testów: `test/webhook.test.js`; nazwy testów zaczynają się od „webhook opis”, „webhook przyjmuje” albo „webhook flaga”.
 
@@ -152,7 +152,7 @@ Starter z dwiema nazwami sprawdzeń, linie w `CLAUDE.md`, test startera na insta
 
 - Starter passes for both names on the local instance: `node --test test/na-zywo-webhook.test.js`
 - Full suite passes: `node --test`
-- Changed files outside `context/` are in the plan: `python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/publikacja-flaga/stan/skille-krokow/8a2b46c8906cf141/.claude/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
+- Changed files outside `context/` are in the plan: `python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/publikacja-flaga/kopia/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
 
 #### Manual Verification:
 
