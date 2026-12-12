@@ -1,7 +1,7 @@
 ---
 change_id: zdjecie-flagi-webhooka
 title: Punkt /webhook działa dla każdego, bez flagi części
-status: planned
+status: plan_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
@@ -86,3 +86,12 @@ archived_at: null
 - rodzaj: zakres · krok: intent · pytanie: wiersz 1: czy zdjęcie flagi wymaga pytania do człowieka (technika) · rekomendacja: bez pytania, zdjęcie flagi części nie upublicznia aplikacji · wybór: rekomendacja · rozstrzygnął: agent · granica: 5 sam (reguła z docs/sesja/koniec-kawalka-aplikacji.md)
 - rodzaj: zakres · krok: plan · pytanie: czy `opis()` w starterze zachowuje drugie żądanie bez nagłówków, czy wystarczy jedno GET z nagłówkami (technika) · rekomendacja: na instancji lokalnej żądania bez żadnych nagłówków z wymaganym 200, pod adresem zdalnym jedno żądanie z nagłówkami ochrony, bo ochrona adresu odrzuciłaby żądanie bez obejścia · wybór: rekomendacja · rozstrzygnął: agent · granica: 1 sam (decyzja techniczna planu)
 - rodzaj: zakres · krok: plan · pytanie: czy usunąć parametr `env = {}` z `fetch` w Workerze (technika) · rekomendacja: zostawić, bo `narzedzia/lokalnie.js` i testy wywołują `fetch` z `env`, a usunięcie nic nie daje · wybór: rekomendacja · rozstrzygnął: agent · granica: 1 sam (decyzja techniczna planu)
+
+## Decyzje triage
+
+### context/changes/zdjecie-flagi-webhooka/reviews/plan-review.md
+
+- F1 — Kryterium 2.2 (`grep -c "flag" CLAUDE.md` = 0) nie może przejść (CRITICAL, Phase 2 — `CLAUDE.md`): AUTO-FIX (normalne używanie): Polecenie `grep -c "flag" CLAUDE.md` z kryterium 2.2 zwróci 1, bo ścieżka sekretu w `## Dostępy` zawiera `publikacja-flaga`. Faza 2 nie przejdzie przy zwykłej realizacji planu, a poprawka zmienia tylko kryterium planu, nie `change.md`. · commit fcae830
+- F2 — Ścieżka `validate_change.py` w kryterium 2.3 i w tabeli decyzji nie istnieje (CRITICAL, Phase 2 — Success Criteria 2.3): AUTO-FIX (normalne używanie): Skryptu `validate_change.py` nie ma pod ścieżką z planu, więc polecenie 2.3 kończy się błędem i Z5 nie przejdzie. Poprawka podmienia w planie ścieżkę na istniejącą, z folderu Factory, a tekst Z5 w `change.md` zostaje bez zmian. · commit fcae830
+- F3 — Kryterium 1.2 uruchamia cały plik testów w fazie przed ostatnią (WARNING, Phase 1 — Success Criteria 1.2): AUTO-SKIP (styl): `node --test test/strona.test.js` uruchamia dwa istniejące przypadki, więc kryterium 1.2 przechodzi i niczego nie łamie. Filtr przypadków dałby tu tylko porządek w opisie kryterium.
+- F4 — Dokumenty `context/foundation/` dalej opisują flagę w kodzie (OBSERVATION, poza zakresem): AUTO-SKIP (styl): Opisy flagi w `infrastructure.md` i `test-plan.md` są nieaktualne, ale to tylko opis w dokumentach poza zakresem `change.md`. Uwaga zostaje jedną linią w raporcie, a poprawka pójdzie osobną zmianą dokumentów.
