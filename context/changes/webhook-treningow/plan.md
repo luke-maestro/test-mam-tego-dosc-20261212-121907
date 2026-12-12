@@ -152,7 +152,7 @@ Starter z dwiema nazwami sprawdzeń, linie w `CLAUDE.md`, test startera na insta
 
 - Starter passes for both names on the local instance: `node --test test/na-zywo-webhook.test.js`
 - Full suite passes: `node --test`
-- Changed files outside `context/` are in the plan: `python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/publikacja-flaga/kopia/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
+- Changed files outside `context/` are in the plan: `python3 /tmp/przebieg-rozmowy-4z44cwqw/grupa-1/kopia/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
 
 #### Manual Verification:
 
